@@ -1,3 +1,4 @@
+
 /* style.css */
 
 /* --- Variáveis Globais e Reset --- */
@@ -138,7 +139,7 @@ body {
 }
 
 .cta-card .buttons {
-    margin-top: auto; 
+    margin-top: auto;
 }
 
 
@@ -239,4 +240,15 @@ th, td {
 
 th {
     background-color: #f1f1f1;
+}
+
+.error-message {
+    color: #e53e3e;
+    font-size: 0.8rem;
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+}
+
+.is-invalid {
+    border-color: #e53e3e;
 }

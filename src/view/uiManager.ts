@@ -1,7 +1,8 @@
+
 import type Candidate from "../model/modelCadidate";
 import type Vacancy from "../model/modelVacancy";
 import { Chart, BarController, CategoryScale, LinearScale, BarElement, Tooltip, Legend } from 'chart.js';
-
+import { validateName, validateEmail, validateCpf, validatePhone, validateLinkedin, validateCnpj, validateCep } from '../utils/validators';
 
 interface NavCallbacks {
     onHome?: () => void;
@@ -9,7 +10,7 @@ interface NavCallbacks {
     onCompanyLogin?: () => void;
     onCandidateSignup?: () => void;
     onCompanySignup?: () => void;
-    onBack?: () => void; 
+    onBack?: () => void;
 }
 
 Chart.register(BarController, CategoryScale, LinearScale, BarElement, Tooltip, Legend);
@@ -53,20 +54,63 @@ export default class UIManager {
         
         const nameInput = this.createInput('text', 'candidate-name', 'Nome Completo');
         const emailInput = this.createInput('email', 'candidate-email', 'Seu melhor Email');
+        const cpfInput = this.createInput('text', 'candidate-cpf', 'CPF (xxx.xxx.xxx-xx)');
+        const phoneInput = this.createInput('text', 'candidate-phone', 'Telefone ((xx) xxxxx-xxxx)');
+        const linkedinInput = this.createInput('text', 'candidate-linkedin', 'Link do LinkedIn');
         const skillsInput = this.createInput('text', 'candidate-skills', 'Skills (separadas por vírgula)');
         const educationInput = this.createInput('text', 'candidate-education', 'Sua Formação');
         const submitButton = this.createButton('Cadastrar', () => {}, 'btn-primary');
         submitButton.type = 'submit';
         
-        form.append(title, nameInput, emailInput, skillsInput, educationInput, submitButton);
+        form.append(title, nameInput, emailInput, cpfInput, phoneInput, linkedinInput, skillsInput, educationInput, submitButton);
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            onSubmit({
-                name: nameInput.value,
-                email: emailInput.value,
-                skills: skillsInput.value.split(',').map(s => s.trim()),
-                education: educationInput.value
-            });
+            this.clearErrors();
+
+            const name = nameInput.value;
+            const email = emailInput.value;
+            const cpf = cpfInput.value;
+            const phone = phoneInput.value;
+            const linkedin = linkedinInput.value;
+
+            let valid = true;
+
+            if (!validateName(name)) {
+                this.showError(nameInput, 'Nome inválido');
+                valid = false;
+            }
+
+            if (!validateEmail(email)) {
+                this.showError(emailInput, 'Email inválido');
+                valid = false;
+            }
+
+            if (!validateCpf(cpf)) {
+                this.showError(cpfInput, 'CPF inválido');
+                valid = false;
+            }
+
+            if (!validatePhone(phone)) {
+                this.showError(phoneInput, 'Telefone inválido');
+                valid = false;
+            }
+
+            if (!validateLinkedin(linkedin)) {
+                this.showError(linkedinInput, 'Link do LinkedIn inválido');
+                valid = false;
+            }
+
+            if (valid) {
+                onSubmit({
+                    name: name,
+                    email: email,
+                    cpf: cpf,
+                    phone: phone,
+                    linkedin: linkedin,
+                    skills: skillsInput.value.split(',').map(s => s.trim()),
+                    education: educationInput.value
+                });
+            }
         });
 
         formContainer.appendChild(form);
@@ -84,18 +128,53 @@ export default class UIManager {
 
         const nameInput = this.createInput('text', 'company-name', 'Nome da Empresa');
         const emailInput = this.createInput('email', 'company-email', 'Email de Contato');
-        const addressInput = this.createInput('text', 'company-address', 'Endereço (será usado como CEP)');
+        const cnpjInput = this.createInput('text', 'company-cnpj', 'CNPJ (xx.xxx.xxx/xxxx-xx)');
+        const cepInput = this.createInput('text', 'company-cep', 'CEP (xxxxx-xxx)');
+        const addressInput = this.createInput('text', 'company-address', 'Endereço');
         const submitButton = this.createButton('Cadastrar', () => {}, 'btn-primary');
         submitButton.type = 'submit';
 
-        form.append(title, nameInput, emailInput, addressInput, submitButton);
+        form.append(title, nameInput, emailInput, cnpjInput, cepInput, addressInput, submitButton);
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            onSubmit({
-                name: nameInput.value,
-                email: emailInput.value,
-                address: addressInput.value
-            });
+            this.clearErrors();
+
+            const name = nameInput.value;
+            const email = emailInput.value;
+            const cnpj = cnpjInput.value;
+            const cep = cepInput.value;
+
+            let valid = true;
+
+            if (!validateName(name)) {
+                this.showError(nameInput, 'Nome inválido');
+                valid = false;
+            }
+
+            if (!validateEmail(email)) {
+                this.showError(emailInput, 'Email inválido');
+                valid = false;
+            }
+
+            if (!validateCnpj(cnpj)) {
+                this.showError(cnpjInput, 'CNPJ inválido');
+                valid = false;
+            }
+
+            if (!validateCep(cep)) {
+                this.showError(cepInput, 'CEP inválido');
+                valid = false;
+            }
+
+            if (valid) {
+                onSubmit({
+                    name: name,
+                    email: email,
+                    cnpj: cnpj,
+                    cep: cep,
+                    address: addressInput.value
+                });
+            }
         });
 
         formContainer.appendChild(form);
@@ -311,5 +390,20 @@ export default class UIManager {
         const h2 = document.createElement('h2');
         h2.textContent = text;
         return h2;
+    }
+
+    private showError(input: HTMLInputElement, message: string) {
+        const error = document.createElement('div');
+        error.className = 'error-message';
+        error.textContent = message;
+        input.parentNode?.insertBefore(error, input.nextSibling);
+        input.classList.add('is-invalid');
+    }
+
+    private clearErrors() {
+        const errors = document.querySelectorAll('.error-message');
+        errors.forEach(error => error.remove());
+        const invalids = document.querySelectorAll('.is-invalid');
+        invalids.forEach(invalid => invalid.classList.remove('is-invalid'));
     }
 }
