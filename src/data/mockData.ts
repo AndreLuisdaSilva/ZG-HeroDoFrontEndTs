@@ -120,6 +120,24 @@ export const mockCompanies: Company[] = [
     country: 'Brasil',
     cep: '80000-001',
   },
+  {
+    id: '4',
+    name: 'FutureTech',
+    email: 'contact@futuretech.com',
+    description: 'Leading edge technology solutions',
+    cnpj: '44.333.222/0001-11',
+    country: 'Brasil',
+    cep: '20000-001',
+  },
+  {
+    id: '5',
+    name: 'InnovateNow',
+    email: 'careers@innovatenow.com',
+    description: 'Creating the future of digital experiences',
+    cnpj: '55.444.333/0001-55',
+    country: 'Brasil',
+    cep: '90000-001',
+  },
 ];
 
 export const mockVacancies: Vacancy[] = [

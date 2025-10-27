@@ -7,7 +7,7 @@ export default class LinketinderApp {
 
     constructor() {
         this.state = new StateManager();
-        const appElement = document.getElementById('app');
+        const appElement = document.getElementById('app');//Ela cria uma instância de UIManager e passa o elemento HTML onde a aplicação será renderizada.
         if (!appElement) {
             console.error("Elemento 'app' não foi encontrado.");
             return;

@@ -22,7 +22,6 @@ export default class StateManager {
         return (maxId + 1).toString();
     }
 
-    // Métodos para obter os dados (Getters)
     public getCandidates = (): Candidate[] => this.candidates;
     public getCompanies = (): Company[] => this.companies;
     public getVacancies = (): Vacancy[] => this.vacancies;
