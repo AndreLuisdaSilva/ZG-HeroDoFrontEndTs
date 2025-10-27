@@ -44,3 +44,4 @@ A aplicação simula um ambiente real com dados mockados, gerenciamento de estad
     npm run dev
     ```
 4.  Abra seu navegador e acesse o endereço local fornecido pelo Vite (geralmente `http://localhost:5173`).
+André Luis da Silva
